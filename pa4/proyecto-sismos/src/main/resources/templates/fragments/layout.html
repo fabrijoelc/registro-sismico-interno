@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title th:text="${titulo} + ' · SISMO'">SISMO</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+  <link rel="stylesheet" th:href="@{/css/operacion.css}">
+  <script th:src="@{/js/aplicacion.js}" defer></script>
+</head>
+<body>
+<header class="barra" th:fragment="header(seccion)">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="contenedor barra-contenido">
+    <a class="marca" th:href="@{/panel}" aria-label="SISMO, ir al panel">
+      <span class="marca-simbolo" aria-hidden="true">S</span>
+      <span>SISMO<small>Registro interno de reportes</small></span>
+    </a>
+    <nav class="menu-principal" aria-label="Navegación principal">
+      <a th:href="@{/panel}" th:attr="aria-current=${seccion == 'panel' ? 'page' : null}">Panel</a>
+      <a th:href="@{/sismos}" th:attr="aria-current=${seccion == 'reportes' ? 'page' : null}">Reportes</a>
+      <a th:href="@{/catalogos/ubigeos}" th:attr="aria-current=${seccion == 'catalogos' ? 'page' : null}">Catálogos</a>
+      <details class="menu-admin" sec:authorize="hasRole('ADMIN')">
+        <summary th:classappend="${seccion == 'importar' or seccion == 'usuarios' or seccion == 'bitacora' or seccion == 'archivo'} ? 'seleccionado'">Administrar <span aria-hidden="true">⌄</span></summary>
+        <div><a th:href="@{/importaciones}">Importar datos</a><a th:href="@{/usuarios}">Cuentas de usuario</a><a th:href="@{/bitacora}">Bitácora de actividad</a><a th:href="@{/sismos/archivo}">Archivo de bajas</a></div>
+      </details>
+    </nav>
+    <div class="sesion" sec:authorize="isAuthenticated()"><div><strong sec:authentication="name">usuario</strong><span sec:authorize="hasRole('ADMIN')">Administrador</span><span sec:authorize="hasRole('OPERADOR')">Operador</span><span sec:authorize="hasRole('LECTOR')">Lector</span></div><form method="post" th:action="@{/logout}"><button type="submit" class="salir">Salir</button></form></div>
+  </div>
+</header>
+<th:block th:fragment="mensajes">
+  <div class="aviso exito" role="status" th:if="${mensaje}" th:text="${mensaje}"></div>
+  <div class="aviso error" role="alert" th:if="${error}" th:text="${error}"></div>
+  <div class="aviso informacion" role="status" th:if="${aviso}" th:text="${aviso}"></div>
+</th:block>
+<nav class="catalogo-tabs" aria-label="Catálogos" th:fragment="catalogos(seleccion)">
+  <a th:href="@{/catalogos/ubigeos}" th:attr="aria-current=${seleccion == 'ubigeos' ? 'page' : null}">Ubigeos</a>
+  <a th:href="@{/catalogos/alertas}" th:attr="aria-current=${seleccion == 'alertas' ? 'page' : null}">Tipos de alerta</a>
+  <a th:href="@{/catalogos/danos}" th:attr="aria-current=${seleccion == 'danos' ? 'page' : null}">Tipos de daño</a>
+</nav>
+<div class="paginacion" th:fragment="paginacion(pag)" th:if="${pag != null}">
+  <div class="paginacion-resumen"><span th:text="${pag.desde + '–' + pag.hasta + ' de ' + pag.totalElementos + ' registros'}"></span><div class="tamanos"><span>Por página</span><a th:each="tamano : ${pag.tamanos}" th:href="${pag.urlTamano(tamano)}" th:text="${tamano}" th:attr="aria-current=${tamano == pag.tamano ? 'true' : null}" th:classappend="${tamano == pag.tamano} ? 'actual'"></a></div></div>
+  <nav class="paginas" aria-label="Páginas de resultados"><a th:unless="${pag.primera}" th:href="${pag.url(pag.numero - 1)}" aria-label="Página anterior">Anterior</a><span class="deshabilitado" th:if="${pag.primera}">Anterior</span><th:block th:each="n : ${pag.paginas}"><span th:if="${n == 0}" class="salto" aria-hidden="true">…</span><a th:if="${n != 0}" th:href="${pag.url(n)}" th:text="${n}" th:attr="aria-current=${n == pag.numero ? 'page' : null}" th:classappend="${n == pag.numero} ? 'actual'"></a></th:block><a th:unless="${pag.ultima}" th:href="${pag.url(pag.numero + 1)}" aria-label="Página siguiente">Siguiente</a><span class="deshabilitado" th:if="${pag.ultima}">Siguiente</span></nav>
+</div>
+</body>
+</html>

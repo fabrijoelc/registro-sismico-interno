@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acceso restringido')}"></head><body>
+<header th:replace="~{fragments/layout :: header('')}"></header><main class="contenedor principal" id="contenido"><section class="tarjeta error-pagina"><p class="sobrelinea">Acceso restringido · 403</p><h1 th:text="${motivo == 'csrf' ? 'Vuelve a abrir el formulario' : 'Tu cuenta no permite esta acción'}"></h1><p th:if="${motivo != 'csrf'}">Puedes continuar con las funciones disponibles para tu rol. Si necesitas otros permisos, comunícate con el administrador.</p><p th:if="${motivo == 'csrf'}">El formulario ya no tiene una sesión válida. Abre la pantalla nuevamente antes de enviar los datos.</p><div class="botonera"><a class="boton primario" th:href="@{/panel}">Volver al panel</a><a class="boton secundario" th:href="@{/sismos}">Consultar reportes</a></div></section></main></body></html>

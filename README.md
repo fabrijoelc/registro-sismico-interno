@@ -1,4 +1,40 @@
-# Registro interno de sismos | PA3
+# Registro interno de sismos | PA4
+
+La entrega actual está en **[pa4/proyecto-sismos](pa4/proyecto-sismos/README.md)**, rama `pa4-mvp`. Las versiones PA3 y PA2 se conservan en sus ramas, sin reemplazarlas.
+
+## Descargar y ensayar la PA4
+
+- [Informe PA4 ampliado: 37 páginas](entregables/PA4_Registro_Interno_de_Sismos_NRC_3703.pdf)
+- [Proyecto PA4 completo en ZIP](https://github.com/fabrijoelc/registro-sismico-interno/raw/refs/heads/pa4-mvp/entregables/PA4_Proyecto_Sismos_NRC_3703.zip)
+- [Guía de exposición PA4](pa4/proyecto-sismos/docs/GUIA_EXPOSICION.md)
+- [Checklist de entrega](entregables/CHECKLIST_ENTREGA_PA4.md)
+- [Backlog y alcance](pa4/proyecto-sismos/docs/BACKLOG.md)
+- [Evidencias y resultados de pruebas](pa4/proyecto-sismos/evidencias)
+
+Si ya tienes el repositorio, conserva primero cualquier cambio local y luego ejecuta:
+
+```powershell
+git fetch origin
+git switch pa4-mvp
+git pull --ff-only
+cd pa4/proyecto-sismos
+docker compose up -d --build
+```
+
+Abrir **http://localhost:18085/sismos-pa4/login**. El [README de la aplicación](pa4/proyecto-sismos/README.md) explica las cuentas locales de demostración, la carga de los tres CSV y la persistencia. No borrar volúmenes al actualizar.
+
+La PA4 incorpora login y permisos con Spring Security, un único administrador, panel con seis indicadores y dos gráficos, carga de los **1.891 distritos del archivo del curso (corte 2022)** y paginación con tamaño y ordenamiento. Se ejecutaron **61 pruebas automatizadas y 7 casos de navegador**. El ZIP incluye código, JAR, CSV originales, esquema, pruebas y evidencias; no incluye claves personales ni `.env`.
+
+| Integrante | Qué muestra | Qué explica | Tiempo orientativo |
+| --- | --- | --- | --- |
+| Sebastián | PDF: páginas 1–5 | Objetivo, alcance, backlog, prioridades y pendientes. | 0:00–2:00 |
+| Adriano | PDF: páginas 6–13; pruebas 16–19 como apoyo | Arquitectura, seguridad, carga de datos y definición de indicadores. | 2:00–4:30 |
+| Fabrizio | Aplicación: acceso, importación, ubigeos y alta de reporte | Login real, 1.891 distritos, paginación y selección territorial. | 4:30–7:30 |
+| Luis | Aplicación: daño, permisos y panel | Validación, guardado, denegación por rol, filtros, gráficos y cierre. | 7:30–11:00 |
+
+Queda revisar los datos del grupo, ensayar y grabar un **video nuevo de PA4 de 8 a 12 minutos con los cuatro integrantes**. No se requiere Figma ni PPT según la guía recibida.
+
+## Versiones anteriores: PA3 y PA2
 
 La versión Spring Boot está en **[pa3/proyecto-sismos](pa3/proyecto-sismos/README.md)**. La PA2 se conserva en la raíz y en la rama `main`.
 

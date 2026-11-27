@@ -1,0 +1,40 @@
+name: sismos-pa4
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: sismos_pa4
+      MYSQL_USER: sismos
+      MYSQL_PASSWORD: ${DB_PASSWORD:-sismos-local-cambiar}
+      TZ: America/Lima
+    ports:
+      - "127.0.0.1:13310:3306"
+    volumes:
+      - datos_sismos_pa4:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER -D $$MYSQL_DATABASE -e 'SELECT 1' --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 35
+  web:
+    build: .
+    environment:
+      DB_URL: jdbc:mysql://db:3306/sismos_pa4?allowPublicKeyRetrieval=true&useSSL=false&connectionTimeZone=America/Lima
+      DB_USER: sismos
+      DB_PASSWORD: ${DB_PASSWORD:-sismos-local-cambiar}
+      SERVER_PORT: 8080
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-AdminLocal2026!}
+      OPERADOR_USER: ${OPERADOR_USER:-operador}
+      OPERADOR_PASSWORD: ${OPERADOR_PASSWORD:-OperadorLocal2026!}
+      LECTOR_USER: ${LECTOR_USER:-lector}
+      LECTOR_PASSWORD: ${LECTOR_PASSWORD:-LectorLocal2026!}
+      TZ: America/Lima
+    ports:
+      - "127.0.0.1:18085:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  datos_sismos_pa4:

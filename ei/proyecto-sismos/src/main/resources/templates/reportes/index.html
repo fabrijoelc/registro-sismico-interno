@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Reportes gráficos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('graficos')}"></header>
+<main id="contenido" class="contenedor principal reportes-pagina" th:attr="data-base=@{/}">
+  <div class="encabezado-pagina">
+    <div>
+      <p class="sobrelinea">Análisis del registro</p>
+      <h1>Reportes gráficos</h1>
+      <p class="subtitulo">Once gráficos calculados con los sismos y daños registrados. Cambia los filtros y todos se recalculan sobre el mismo conjunto.</p>
+    </div>
+    <div class="reportes-acciones">
+      <button class="boton secundario" type="button" data-imprimir>Imprimir / guardar PDF</button>
+      <a class="boton primario" th:href="@{/reportes/datos.csv(desde=${panel.desde},hasta=${panel.hasta},dep=${panel.dep},alerta=${panel.alerta})}">Exportar datos CSV</a>
+    </div>
+  </div>
+  <div class="aviso informacion" role="status" th:if="${panel.aviso}" th:text="${panel.aviso}"></div>
+
+  <section class="tarjeta panel-filtros reportes-filtros"><form method="get" th:action="@{/reportes}">
+    <div class="filtro-grid">
+      <div><label for="desde">Desde</label><input type="date" id="desde" name="desde" th:value="${panel.desde}"></div>
+      <div><label for="hasta">Hasta</label><input type="date" id="hasta" name="hasta" th:value="${panel.hasta}"></div>
+      <div><label for="dep">Departamento</label><select id="dep" name="dep"><option value="">Todos los departamentos</option><option th:each="item : ${departamentos}" th:value="${item.valor}" th:text="${item.etiqueta}" th:selected="${item.valor == panel.dep}"></option></select></div>
+      <div><label for="alerta">Tipo de alerta</label><select id="alerta" name="alerta"><option value="">Todas las alertas</option><option th:each="item : ${alertas}" th:value="${item.id}" th:text="${item.nombre}" th:selected="${item.id == panel.alerta}"></option></select></div>
+    </div>
+    <div class="filtro-inferior">
+      <div class="atajos" aria-label="Periodos rápidos">
+        <button type="submit" name="periodo" value="30d" th:classappend="${panel.periodo == '30d'} ? 'actual'">30 días</button>
+        <button type="submit" name="periodo" value="90d" th:classappend="${panel.periodo == '90d'} ? 'actual'">90 días</button>
+        <button type="submit" name="periodo" value="12m" th:classappend="${panel.periodo == '12m'} ? 'actual'">12 meses</button>
+        <button type="submit" name="periodo" value="todo" th:classappend="${panel.periodo == 'todo'} ? 'actual'">Todo el registro</button>
+      </div>
+      <div class="acciones-filtro"><a class="enlace-limpiar" th:href="@{/reportes}">Restablecer</a><button type="submit" class="boton primario">Actualizar gráficos</button></div>
+    </div>
+  </form></section>
+
+  <p class="rango-panel">
+    <span class="estado">Sismos activos</span>
+    <span th:text="${#temporals.format(panel.desde, 'dd/MM/yyyy') + ' — ' + #temporals.format(panel.hasta, 'dd/MM/yyyy')}"></span>
+    <strong th:if="${!#strings.isEmpty(panel.depNombre)}" th:text="${panel.depNombre}"></strong>
+    <strong th:if="${!#strings.isEmpty(panel.alertaNombre)}" th:text="${panel.alertaNombre}"></strong>
+    <span class="reporte-generado" th:text="${'Generado el ' + #temporals.format(generado, 'dd/MM/yyyy HH:mm') + ' por ' + #authentication.name}"></span>
+  </p>
+  <div class="aviso informacion" th:if="${reporte.vacio}" role="status">No hay eventos que coincidan con estos filtros. Cambia el periodo o la ubicación para consultar otros reportes.</div>
+
+  <section class="resumen-grid" aria-label="Resumen del periodo">
+    <article class="tarjeta resumen-ficha" th:each="r : ${reporte.resumen}">
+      <p class="resumen-titulo" th:text="${r.titulo()}"></p>
+      <p class="resumen-valor" th:text="${r.valor()}"></p>
+      <p class="resumen-detalle" th:text="${r.detalle()}"></p>
+    </article>
+  </section>
+
+  <div class="reportes-grid">
+    <th:block th:each="g : ${reporte.graficos}">
+      <section th:replace="~{fragments/graficos :: tarjeta(${g}, ${datosGraficos[g.clave()]}, ${g.clave() == 'evolucion' or g.clave() == 'dispersion' or g.clave() == 'actividad'})}"></section>
+    </th:block>
+  </div>
+  <p class="nota-panel">Los valores provienen de los registros de SISMO, no de estadísticas oficiales. “Verificado” es un estado interno; la magnitud no equivale a intensidad ni confirma daños. Haz clic en una barra de departamento o en un estado para abrir el listado correspondiente.</p>
+</main>
+<script th:src="@{/js/vendor/chartjs/chart.umd.js}" defer></script>
+<script th:src="@{/js/graficos.js}" defer></script>
+</body>
+</html>

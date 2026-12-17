@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Tarjeta de un gráfico: lienzo para Chart.js, lectura del hallazgo, tabla equivalente y fuente. -->
+<section th:fragment="tarjeta(g, datos, ancho)" class="tarjeta grafico-tarjeta" th:classappend="${ancho} ? 'ancho'"
+         th:attr="id=${'grafico-' + g.clave()},aria-labelledby=${'titulo-' + g.clave()}">
+  <header class="grafico-encabezado">
+    <div>
+      <h2 th:id="${'titulo-' + g.clave()}" th:text="${g.titulo()}">Título</h2>
+      <p th:text="${g.subtitulo()}">Subtítulo</p>
+    </div>
+    <button class="boton-icono" type="button" th:if="${!g.vacio}" th:attr="data-descargar=${g.clave()},aria-label=${'Descargar ' + g.titulo() + ' como imagen PNG'}">PNG</button>
+  </header>
+  <div class="grafico-lienzo" th:classappend="${g.tipo() == 'doughnut'} ? 'circular' : (${g.horizontal()} ? 'horizontal' : '')" th:unless="${g.vacio}">
+    <canvas role="img" th:attr="data-grafico=${datos},aria-label=${g.titulo() + '. ' + g.lectura()}"></canvas>
+  </div>
+  <div class="vacio grafico-vacio" th:if="${g.vacio}"><strong>Sin datos para graficar</strong><p>Cambia el periodo o los filtros para consultar otros eventos.</p></div>
+  <p class="grafico-lectura" th:text="${g.lectura()}">Lectura</p>
+  <details class="grafico-tabla" th:unless="${g.vacio}">
+    <summary>Ver tabla de datos</summary>
+    <div class="tabla-scroll"><table>
+      <thead><tr><th scope="col" th:each="c : ${g.columnas}" th:text="${c}"></th></tr></thead>
+      <tbody><tr th:each="fila : ${g.filas}"><th scope="row" th:text="${fila.etiqueta()}"></th><td th:each="v : ${fila.valores()}" th:text="${v}"></td></tr></tbody>
+    </table></div>
+  </details>
+  <footer class="grafico-pie" th:text="${'Fuente: ' + g.fuente()}">Fuente</footer>
+</section>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Iniciar sesión')}"></head>
+<body class="login-body">
+<main id="contenido" class="login-page">
+  <section class="login-panel" aria-labelledby="login-title">
+    <a class="marca login-brand" th:href="@{/login}" aria-label="SISMO">
+      <span class="marca-simbolo" aria-hidden="true">S</span><span>SISMO</span>
+    </a>
+    <header class="login-heading">
+      <p>Bienvenido al registro</p>
+      <h1 id="login-title">Iniciar sesión</h1>
+    </header>
+    <div class="aviso error" role="alert" th:if="${param.error}">No pudimos iniciar sesión. Revisa tu usuario y contraseña.</div>
+    <div class="aviso exito" role="status" th:if="${param.salida}">Cerraste tu sesión correctamente.</div>
+    <div class="aviso error" role="alert" th:if="${param.inactiva}">La cuenta fue desactivada. Contacta al administrador.</div>
+    <form method="post" th:action="@{/login}" class="login-form">
+      <div>
+        <label for="username">Usuario</label>
+        <input id="username" name="username" type="text" autocomplete="username" required maxlength="30" autofocus>
+      </div>
+      <div>
+        <label for="password">Contraseña</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="64">
+          <button class="password-toggle" type="button" data-password-toggle="password" aria-controls="password" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña" hidden>
+            <svg class="password-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+              <path class="password-eye-slash" d="m3 3 18 18"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button class="boton primario" type="submit">Iniciar sesión</button>
+    </form>
+  </section>
+</main></body></html>

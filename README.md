@@ -1,38 +1,47 @@
-# Registro interno de sismos | PA4
+# Registro interno de sismos | Evaluación Integral
 
-La entrega actual está en **[pa4/proyecto-sismos](pa4/proyecto-sismos/README.md)**, rama `pa4-mvp`. Las versiones PA3 y PA2 se conservan en sus ramas, sin reemplazarlas.
+La entrega actual es la **Evaluación Integral (EI)**: **[ei/proyecto-sismos](ei/proyecto-sismos/README.md)**, rama `ei-final`. Construida sobre la PA4, que se conserva en `pa4/` y en la rama `pa4-mvp`.
 
-## Descargar y ensayar la PA4
+## Descargar y ensayar la EI
 
-- [Informe PA4 ampliado: 37 páginas](entregables/PA4_Registro_Interno_de_Sismos_NRC_3703.pdf)
-- [Proyecto PA4 completo en ZIP](https://github.com/fabrijoelc/registro-sismico-interno/raw/refs/heads/pa4-mvp/entregables/PA4_Proyecto_Sismos_NRC_3703.zip)
-- [Guía de exposición PA4](pa4/proyecto-sismos/docs/GUIA_EXPOSICION.md)
-- [Checklist de entrega](entregables/CHECKLIST_ENTREGA_PA4.md)
-- [Backlog y alcance](pa4/proyecto-sismos/docs/BACKLOG.md)
-- [Evidencias y resultados de pruebas](pa4/proyecto-sismos/evidencias)
+- [Informe EI: 45 páginas](entregables/EI_Registro_Interno_de_Sismos_NRC_3703.pdf)
+- [Proyecto EI completo en ZIP](https://github.com/fabrijoelc/registro-sismico-interno/raw/refs/heads/ei-final/entregables/EI_Proyecto_Sismos_NRC_3703.zip)
+- [Guion y cuadro de exposición EI](entregables/GUIA_EXPOSICION_EI.md)
+- [Checklist de entrega EI](entregables/CHECKLIST_ENTREGA_EI.md)
+- [Alcance, historias y casos de uso](ei/proyecto-sismos/docs/ALCANCE_EI.md) · [Backlog](ei/proyecto-sismos/docs/BACKLOG.md)
+- [Evidencias y resultados de pruebas](ei/proyecto-sismos/evidencias)
 
 Si ya tienes el repositorio, conserva primero cualquier cambio local y luego ejecuta:
 
 ```powershell
 git fetch origin
-git switch pa4-mvp
+git switch ei-final
 git pull --ff-only
-cd pa4/proyecto-sismos
+cd ei/proyecto-sismos
 docker compose up -d --build
 ```
 
-Abrir **http://localhost:18085/sismos-pa4/login**. El [README de la aplicación](pa4/proyecto-sismos/README.md) explica las cuentas locales de demostración, la carga de los tres CSV y la persistencia. No borrar volúmenes al actualizar.
+Abrir **http://localhost:18086/sismos-ei/login**. El [README de la aplicación](ei/proyecto-sismos/README.md) explica cuentas locales, el orden de carga de los CSV y los datos de demostración. Usa puertos y volumen propios: no afecta a la PA4.
 
-La PA4 incorpora login y permisos con Spring Security, un único administrador, panel con seis indicadores y dos gráficos, carga de los **1.891 distritos del archivo del curso (corte 2022)** y paginación con tamaño y ordenamiento. Se ejecutaron **61 pruebas automatizadas y 7 casos de navegador**. El ZIP incluye código, JAR, CSV originales, esquema, pruebas y evidencias; no incluye claves personales ni `.env`.
+La EI integra usuarios (3 roles), sismos, 1.891 distritos, estaciones, afectaciones, seguimiento con bandeja, búsqueda y paginación, panel, mapa con USGS y **11 reportes gráficos** (responde a la observación de la PA4). La importación masiva corre en un **hilo dedicado con barra de progreso**. Verificación: **73 pruebas automatizadas y 14 casos en navegador real**, aprobados. 62 historias (45 terminadas) y 12 casos de uso operativos.
 
-| Integrante | Qué muestra | Qué explica | Tiempo orientativo |
+| Tiempo | Integrante | Sección | Qué muestra |
 | --- | --- | --- | --- |
-| Sebastián | PDF: páginas 1–5 | Objetivo, alcance, backlog, prioridades y pendientes. | 0:00–2:00 |
-| Adriano | PDF: páginas 6–13; pruebas 16–19 como apoyo | Arquitectura, seguridad, carga de datos y definición de indicadores. | 2:00–4:30 |
-| Fabrizio | Aplicación: acceso, importación, ubigeos y alta de reporte | Login real, 1.891 distritos, paginación y selección territorial. | 4:30–7:30 |
-| Luis | Aplicación: daño, permisos y panel | Validación, guardado, denegación por rol, filtros, gráficos y cierre. | 7:30–11:00 |
+| 0:00 – 1:15 | Sebastián | Introducción | PDF: carátula, integrantes, objetivo y evolución PA1 → EI. |
+| 1:15 – 2:30 | Sebastián | Problema | PDF: problema, backlog (45/62) y casos de uso. |
+| 2:30 – 4:30 | Adriano | Arquitectura | PDF: diagrama de capas, modelo de datos y tecnologías. |
+| 4:30 – 7:15 | Fabrizio | Demostración I | App: sismos, nuevo reporte con estación, daño, seguimiento, bandeja y estación. |
+| 7:15 – 9:30 | Luis | Demostración II | App: panel, 11 reportes gráficos (filtro, PNG, CSV, impresión) y mapa. |
+| 9:30 – 10:45 | Luis | Seguridad | App: lector, acceso denegado, nueva cuenta y desactivación. |
+| 10:45 – 12:00 | Adriano | Hilos | App: importación en segundo plano de 2.400 sismos con barra de avance. |
+| 12:00 – 13:00 | Fabrizio | Consumo de API | App: Mapa → Consultar USGS. |
+| 13:00 – 14:00 | Sebastián | Conclusiones | PDF: calidad y conclusiones. |
 
-Queda revisar los datos del grupo, ensayar y grabar un **video nuevo de PA4 de 8 a 12 minutos con los cuatro integrantes**. No se requiere Figma ni PPT según la guía recibida.
+Duración total 14:00 (máximo 15:00). Parlamentos, pasos exactos y preparación en la [guía de exposición](entregables/GUIA_EXPOSICION_EI.md).
+
+## Versión PA4 conservada
+
+La PA4 está en **[pa4/proyecto-sismos](pa4/proyecto-sismos/README.md)**, rama `pa4-mvp`: [informe](entregables/PA4_Registro_Interno_de_Sismos_NRC_3703.pdf), [ZIP](https://github.com/fabrijoelc/registro-sismico-interno/raw/refs/heads/pa4-mvp/entregables/PA4_Proyecto_Sismos_NRC_3703.zip) y [guía](entregables/GUIA_EXPOSICION_PA4.md). Se abre en http://localhost:18085/sismos-pa4/login.
 
 ## Versiones anteriores: PA3 y PA2
 

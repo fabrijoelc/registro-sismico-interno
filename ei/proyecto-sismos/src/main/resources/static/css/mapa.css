@@ -1,0 +1,32 @@
+.mapa-pagina{--mapa-interno:#0e5478;--mapa-externo:#9c4b1b;--mapa-mar:#d9edf1}
+.mapa-filtros{display:grid;grid-template-columns:minmax(0,230px) minmax(0,260px) auto;gap:16px;align-items:end;justify-content:start;padding:20px 24px;margin-bottom:24px}
+.mapa-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,320px);gap:22px;align-items:start}
+.mapa-herramientas{display:flex;flex-wrap:wrap;gap:8px 17px;align-items:center;padding:13px 17px;border-bottom:1px solid var(--linea)}
+.mapa-herramientas label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:12px}
+.mapa-herramientas input{accent-color:var(--mapa-interno);width:16px;height:16px;min-height:0;margin:0 3px 0 0}
+.mapa-herramientas input:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.mapa-punto{height:8px;width:8px;border-radius:50%}
+.mapa-punto.interno{background:var(--mapa-interno)}
+.mapa-punto.externo{background:var(--mapa-externo)}
+.mapa-volver{margin-left:auto}
+.mapa-volver,.mapa-ubicar{border:1px solid var(--linea);background:var(--blanco);border-radius:5px;padding:5px 8px;color:var(--azul);font-size:12px;font-weight:650;white-space:nowrap;cursor:pointer}
+.mapa-volver:hover,.mapa-ubicar:hover{background:var(--azul-suave);border-color:var(--azul)}
+.mapa-sismos{width:100%;height:clamp(405px,64vh,660px);background:var(--mapa-mar);isolation:isolate}
+.mapa-sismos:focus-visible{outline:3px solid var(--azul);outline-offset:-3px}
+.mapa-lateral{display:grid;gap:16px;min-width:0}
+.mapa-lateral .mapa-lista{margin:0}
+.mapa-lista>header{padding:17px 18px 13px}
+.mapa-lista h2{font-size:16px;margin-bottom:5px}
+.mapa-lista p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.mapa-eventos{list-style:none;padding:0;margin:0;max-height:210px;overflow:auto}
+.mapa-eventos li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:11px 18px;border-top:1px solid var(--linea)}
+.mapa-eventos li strong,.mapa-eventos li a{overflow-wrap:anywhere;font-size:13px}
+.mapa-mensaje,.mapa-vacio{padding:10px 18px;border-top:1px solid var(--linea)}
+.mapa-mensaje[hidden],.mapa-ubicar[hidden]{display:none}
+.mapa-consultar{margin-top:12px;min-height:38px;font-size:12px}
+.mapa-popup-codigo{display:block;margin-bottom:4px}
+.mapa-popup-detalle{display:block;margin-bottom:7px}
+.mapa-popup-fecha{display:block;margin-bottom:6px;color:#536b7b}
+.mapa-sismos .leaflet-control-attribution{color:#345466}
+@media(max-width:850px){.mapa-layout{grid-template-columns:minmax(0,1fr)}.mapa-lateral{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575px){.mapa-filtros{grid-template-columns:1fr;padding:16px;gap:12px}.mapa-lateral{grid-template-columns:1fr}.mapa-sismos{height:365px}.mapa-herramientas{padding:10px 12px}.mapa-volver{margin-left:0}}

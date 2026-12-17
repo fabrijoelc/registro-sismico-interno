@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${estacion.nombre})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('estaciones')}"></header>
+<main class="contenedor principal" id="contenido">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a th:href="@{/estaciones}">Estaciones</a><span aria-hidden="true">/</span><span th:text="${estacion.codigo}"></span>
+  </nav>
+  <div class="encabezado-pagina">
+    <div><p class="sobrelinea" th:text="${estacion.codigo}"></p><h1 th:text="${estacion.nombre}"></h1></div>
+    <div class="detalle-acciones" sec:authorize="hasRole('ADMIN')">
+      <a class="boton secundario" th:href="@{/estaciones/{id}/editar(id=${estacion.id})}">Editar estación</a>
+      <a class="boton secundario" th:href="@{/estaciones/{id}/estado(id=${estacion.id})}"
+         th:text="${estacion.activo ? 'Desactivar estación' : 'Activar estación'}"></a>
+    </div>
+  </div>
+  <th:block th:replace="~{fragments/layout :: mensajes}"></th:block>
+  <section class="tarjeta detalle-tarjeta" aria-label="Información de la estación">
+    <dl class="detalle-grid">
+      <div><dt>Estado</dt><dd><span class="estado" th:classappend="${estacion.activo ? '' : 'inactivo'}" th:text="${estacion.estado}"></span></dd></div>
+      <div><dt>Distrito</dt><dd th:text="${estacion.ubigeo.ubicacion}"></dd></div>
+      <div><dt>Ubigeo</dt><dd th:text="${estacion.ubigeo.codigo}"></dd></div>
+      <div><dt>Latitud</dt><dd th:text="${estacion.latitud}"></dd></div>
+      <div><dt>Longitud</dt><dd th:text="${estacion.longitud}"></dd></div>
+    </dl>
+  </section>
+  <section class="tarjeta" aria-labelledby="titulo-eventos-estacion">
+    <div class="tarjeta-cabecera"><div><h2 id="titulo-eventos-estacion">Eventos vinculados</h2><p>Hasta diez reportes activos, del más reciente al más antiguo.</p></div></div>
+    <div class="tabla-scroll" th:unless="${#lists.isEmpty(eventos)}">
+      <table>
+        <thead><tr><th scope="col">Reporte</th><th scope="col">Fecha del evento</th><th scope="col">Magnitud</th><th scope="col">Estado</th></tr></thead>
+        <tbody>
+          <tr th:each="evento : ${eventos}">
+            <td><a class="codigo" th:href="@{/sismos/{id}(id=${evento.id})}" th:text="${evento.codigo}"></a></td>
+            <td th:text="${#temporals.format(evento.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${evento.magnitud}"></td>
+            <td th:text="${evento.estado}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="vacio" th:if="${#lists.isEmpty(eventos)}">Esta estación aún no tiene reportes activos asociados.</p>
+  </section>
+</main>
+</body>
+</html>

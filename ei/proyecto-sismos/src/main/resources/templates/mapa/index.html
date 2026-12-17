@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mapa sísmico')}"></head>
+<body>
+<link rel="stylesheet" th:href="@{/js/vendor/leaflet/leaflet.css}">
+<link rel="stylesheet" th:href="@{/css/mapa.css}">
+<header th:replace="~{fragments/layout :: header('mapa')}"></header>
+<main id="contenido" class="contenedor principal mapa-pagina">
+  <div class="encabezado-pagina">
+    <div>
+      <h1>Mapa sísmico</h1>
+      <p class="subtitulo">Ubica reportes registrados y consulta eventos de referencia de USGS.</p>
+    </div>
+    <a class="boton secundario" th:href="@{/sismos}">Ver listado de sismos</a>
+  </div>
+
+  <form class="tarjeta mapa-filtros" method="get" th:action="@{/mapa}" aria-label="Filtros de reportes internos">
+    <div>
+      <label for="mapa-periodo">Periodo de reportes</label>
+      <select id="mapa-periodo" name="periodo">
+        <option value="todo" th:selected="${periodo == 'todo'}">Todo el registro</option>
+        <option value="30" th:selected="${periodo == '30'}">Últimos 30 días</option>
+        <option value="90" th:selected="${periodo == '90'}">Últimos 90 días</option>
+        <option value="365" th:selected="${periodo == '365'}">Últimos 365 días</option>
+      </select>
+    </div>
+    <div>
+      <label for="mapa-departamento">Departamento</label>
+      <select id="mapa-departamento" name="dep">
+        <option value="">Todos los departamentos</option>
+        <option th:each="d : ${departamentos}" th:value="${d.valor}"
+                th:text="${d.etiqueta}" th:selected="${d.valor == dep}"></option>
+      </select>
+    </div>
+    <button class="boton primario" type="submit">Aplicar filtros</button>
+  </form>
+
+  <div class="mapa-layout" data-mapa
+       th:attr="data-base=@{/geo/sudamerica.geojson},data-usgs=@{/api/mapa/usgs},data-estaciones=${estacionesJson},data-contexto=@{/}">
+    <section class="tarjeta mapa-lienzo" aria-label="Mapa interactivo">
+      <div class="mapa-herramientas">
+        <label><input type="checkbox" data-capa="local" checked> <span class="mapa-punto interno"></span> Reportes SISMO</label>
+        <label><input type="checkbox" data-capa="usgs" checked disabled> <span class="mapa-punto externo"></span> Eventos USGS</label>
+        <label><input type="checkbox" data-capa="estaciones" checked> <span class="mapa-estacion-icono" aria-hidden="true"></span> <span th:text="${'Estaciones (' + totalEstaciones + ')'}">Estaciones</span></label>
+        <button class="mapa-volver" type="button" data-recentrar>Volver a Perú</button>
+      </div>
+      <div id="mapa-sismos" class="mapa-sismos" role="region" aria-label="Distribución de eventos sísmicos" tabindex="0"></div>
+      <noscript><p class="mapa-mensaje">Activa JavaScript para usar el mapa interactivo. Los reportes se pueden consultar en la lista.</p></noscript>
+      <p class="mapa-mensaje" data-mapa-aviso role="status" hidden></p>
+      <div class="mapa-leyenda" aria-label="Leyenda del mapa">
+        <span class="mapa-leyenda-titulo">Tamaño según magnitud</span>
+        <span class="mapa-leyenda-item"><i class="escala m3"></i>M 3</span>
+        <span class="mapa-leyenda-item"><i class="escala m5"></i>M 5</span>
+        <span class="mapa-leyenda-item"><i class="escala m7"></i>M 7</span>
+        <span class="mapa-leyenda-separador" aria-hidden="true"></span>
+        <span class="mapa-leyenda-item"><i class="mapa-punto interno"></i>Reporte SISMO (interno)</span>
+        <span class="mapa-leyenda-item"><i class="mapa-punto externo"></i>Evento USGS (externo)</span>
+        <span class="mapa-leyenda-item"><i class="mapa-estacion-icono"></i>Estación de monitoreo</span>
+      </div>
+    </section>
+
+    <aside class="mapa-lateral" aria-label="Eventos del mapa">
+      <section class="tarjeta mapa-lista">
+        <header>
+          <h2>Reportes con coordenadas</h2>
+          <p th:text="${#lists.size(puntos) + ' de ' + total + ' en este filtro'}">0 de 0 en este filtro</p>
+        </header>
+        <p class="mapa-vacio" th:if="${#lists.isEmpty(puntos)}">No hay reportes con coordenadas para este filtro.</p>
+        <ul class="mapa-eventos" th:unless="${#lists.isEmpty(puntos)}">
+          <li data-punto-local th:each="punto : ${puntos}"
+              th:attr="data-id=${punto.id},data-latitud=${punto.latitud},data-longitud=${punto.longitud},data-magnitud=${punto.magnitud}">
+            <div>
+              <a class="codigo" th:href="@{/sismos/{id}(id=${punto.id})}" th:text="${punto.codigo}">Reporte</a>
+              <p data-lugar th:text="${punto.lugar}">Ubicación</p>
+            </div>
+            <button class="mapa-ubicar" type="button" data-ubicar hidden
+                    th:attr="aria-label=${'Ubicar ' + punto.codigo}" th:text="${'M ' + punto.magnitud}">M</button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tarjeta mapa-lista">
+        <header>
+          <h2>Catálogo externo de USGS</h2>
+          <p>Perú y alrededores. Últimos 30 días, magnitud 3.5 o mayor.</p>
+          <button class="boton secundario mapa-consultar" type="button" data-consultar-usgs>Consultar USGS</button>
+        </header>
+        <p class="mapa-mensaje" data-estado-usgs role="status" hidden></p>
+        <ul class="mapa-eventos" data-resultados-usgs></ul>
+      </section>
+    </aside>
+  </div>
+</main>
+<script th:src="@{/js/vendor/leaflet/leaflet.js}" defer></script>
+<script th:src="@{/js/mapa.js}" defer></script>
+</body>
+</html>

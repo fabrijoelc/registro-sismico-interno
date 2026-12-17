@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Seguimiento de eventos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('seguimiento')}"></header>
+<main id="contenido" class="contenedor principal">
+  <div class="encabezado-pagina">
+    <div>
+      <p class="sobrelinea">Gestión de seguimiento</p>
+      <h1>Seguimiento de eventos</h1>
+      <p class="subtitulo">Cola de sismos que aún requieren revisión, del más antiguo al más reciente, y las últimas decisiones registradas.</p>
+    </div>
+    <a class="boton secundario" th:href="@{/sismos(estado='PENDIENTE',orden='fecha',dir='asc')}">Ver en el listado</a>
+  </div>
+
+  <section class="estados-grid tarjeta seguimiento-resumen" aria-label="Resumen de seguimiento">
+    <a th:href="@{/seguimiento(vista='abiertos')}" th:classappend="${vista == 'abiertos'} ? 'actual'"><span>Abiertos</span><strong th:text="${resumen.abiertos}"></strong><small>Pendiente + En verificación</small></a>
+    <a th:href="@{/seguimiento(vista='PENDIENTE')}" th:classappend="${vista == 'PENDIENTE'} ? 'actual'"><span>Pendientes</span><strong th:text="${resumen.pendientes()}"></strong><small>Sin revisión iniciada</small></a>
+    <a th:href="@{/seguimiento(vista='EN_VERIFICACION')}" th:classappend="${vista == 'EN_VERIFICACION'} ? 'actual'"><span>En verificación</span><strong th:text="${resumen.enVerificacion()}"></strong><small>Revisión en curso</small></a>
+    <a th:href="@{/sismos(estado='PENDIENTE',orden='fecha',dir='asc')}" data-estado="ATRASADO"><span>Pendientes atrasados</span><strong th:text="${resumen.atrasados()}"></strong><small th:text="${'Más de ' + resumen.umbralHoras() + ' h desde el evento · ' + resumen.cambiosHoy() + ' cambio(s) de estado hoy'}"></small></a>
+  </section>
+
+  <div class="seguimiento-layout">
+    <section class="tarjeta" aria-labelledby="titulo-cola">
+      <div class="tarjeta-cabecera"><div>
+        <h2 id="titulo-cola" th:text="${vista == 'abiertos' ? 'Cola de revisión' : (vista == 'PENDIENTE' ? 'Pendientes' : 'En verificación')}">Cola</h2>
+        <p>Abre un evento para registrar su seguimiento (estado y nota). Los verificados y descartados no aparecen en la cola.</p>
+      </div></div>
+      <div class="tabla-scroll"><table>
+        <thead><tr><th scope="col">Código</th><th scope="col">Fecha del evento</th><th scope="col">Ubicación</th><th scope="col">Mag.</th><th scope="col">Alerta</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+        <tbody>
+          <tr th:each="s : ${cola}" th:classappend="${servicio.atrasado(s)} ? 'fila-atrasada'">
+            <td><a class="codigo" th:href="@{/sismos/{id}(id=${s.id})}" th:text="${s.codigo}"></a></td>
+            <td><span class="fecha-celda" th:text="${#temporals.format(s.fechaHora, 'dd/MM/yyyy HH:mm')}"></span><span class="celda-secundaria" th:text="${servicio.antiguedad(s)}"></span></td>
+            <td><span th:text="${s.ubigeo.departamento}"></span><span class="celda-secundaria" th:text="${s.ubigeo.nombre}"></span></td>
+            <td th:text="${s.magnitud}"></td>
+            <td th:text="${s.tipoAlerta.nombre}"></td>
+            <td><span class="estado" th:text="${s.estado.etiqueta}"></span><span class="etiqueta-atraso" th:if="${servicio.atrasado(s)}">Atrasado</span></td>
+            <td><a th:href="@{/sismos/{id}(id=${s.id})} + '#seguimiento'" sec:authorize="hasAnyRole('ADMIN','OPERADOR')">Revisar</a><a th:href="@{/sismos/{id}(id=${s.id})} + '#seguimiento'" sec:authorize="hasRole('LECTOR')">Ver</a></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(cola)}"><td colspan="7"><div class="vacio"><strong>No hay eventos en esta cola</strong><p>Todos los sismos de este estado ya fueron revisados.</p></div></td></tr>
+        </tbody>
+      </table></div>
+      <div th:replace="~{fragments/layout :: paginacion(${pag})}"></div>
+    </section>
+
+    <aside class="tarjeta actividad-seguimiento" aria-labelledby="titulo-actividad">
+      <div class="tarjeta-cabecera"><div><h2 id="titulo-actividad">Actividad reciente</h2><p>Últimas 15 notas y cambios de estado.</p></div></div>
+      <ol class="linea-tiempo">
+        <li th:each="a : ${actividad}">
+          <p class="linea-encabezado"><a class="codigo" th:href="@{/sismos/{id}(id=${a.sismo.id})} + '#seguimiento'" th:text="${a.sismo.codigo}"></a>
+            <span th:text="${#temporals.format(a.fecha, 'dd/MM HH:mm')}"></span></p>
+          <p class="linea-estado"><span th:if="${a.estadoAnterior != null and a.estadoAnterior != a.estado}" th:text="${a.estadoAnterior.etiqueta + ' → '}"></span><strong th:text="${a.estado.etiqueta}"></strong> · <span th:text="${a.autor}"></span></p>
+          <p class="linea-nota" th:text="${a.nota}"></p>
+        </li>
+        <li th:if="${#lists.isEmpty(actividad)}" class="vacio"><strong>Sin actividad todavía</strong><p>Las notas de seguimiento aparecerán aquí.</p></li>
+      </ol>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

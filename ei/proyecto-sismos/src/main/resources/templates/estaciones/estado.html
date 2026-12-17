@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Estado de la estación')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('estaciones')}"></header>
+<main class="contenedor principal" id="contenido">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a th:href="@{/estaciones}">Estaciones</a><span aria-hidden="true">/</span>
+    <a th:href="@{/estaciones/{id}(id=${estacion.id})}" th:text="${estacion.codigo}"></a>
+  </nav>
+  <section class="tarjeta confirmacion">
+    <h1 th:text="${estacion.activo ? '¿Desactivar esta estación?' : '¿Activar esta estación?'}"></h1>
+    <p class="subtitulo" th:text="${estacion.activo
+      ? 'La estación dejará de estar disponible para nuevos reportes. Los vínculos existentes se conservarán.'
+      : 'La estación volverá a estar disponible para asociarla a un reporte.'}"></p>
+    <div class="dato-confirmacion"><span th:text="${estacion.nombre}"></span><strong th:text="${destino.etiqueta}"></strong></div>
+    <form method="post" th:action="@{/estaciones/{id}/estado(id=${estacion.id})}">
+      <input type="hidden" name="estado" th:value="${destino.name()}">
+      <div class="botonera">
+        <button type="submit" class="boton primario" th:text="${estacion.activo ? 'Desactivar estación' : 'Activar estación'}"></button>
+        <a class="boton secundario" th:href="@{/estaciones/{id}(id=${estacion.id})}">Cancelar</a>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

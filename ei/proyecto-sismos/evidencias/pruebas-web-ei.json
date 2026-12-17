@@ -1,0 +1,478 @@
+{
+  "fecha": "2026-12-17T19:20:00.882Z",
+  "resultado": "APROBADO",
+  "codigo": "SIS-QA-535200882",
+  "sismoId": 763,
+  "pruebas": [
+    {
+      "nombre": "Arranque Spring Boot y formulario de autenticación Thymeleaf",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Archivo original SHA-256 y carga de los 1891 distritos CP1252 con 16 notas",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Recarga idempotente: cero nuevos y 1891 existentes",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Duplicados y fila inválida cancelan el archivo completo sin cargas parciales",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Registro de Sismo con selección departamental, provincial y distrital en cascada",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Edición conserva ID; búsqueda y estado combinados excluyen registros ajenos",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Código de Sismo único también protegido en el servidor",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Cantidad cero rechazada por el servidor sin guardar daño",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Reporte de daño persistido y consultable dentro del mismo Sismo",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Baja lógica, archivo, reserva del código y restauración con confirmación",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Spring Security: ADMIN autorizado; visitante redirigido; Operador y Lector sin privilegio denegados por rol",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "CSRF inválido bloqueado; contraseñas BCrypt y administrador único en MySQL",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Alta de cuenta, desactivación confirmada, revocación de sesión abierta, nuevo login bloqueado y bitácora",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Paginación real, tamaño 10/25, orden asc/desc y departamento conservado al navegar",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Dashboard: seis KPI y resumen por estado coinciden con MySQL; tres gráficos Chart.js y filtro territorial real",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Once reportes gráficos Chart.js coherentes con MySQL, filtrables y exportables (PNG y CSV)",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Estación persistida y vinculada; seguimiento por operador y escritura denegada a lector",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Bandeja de seguimiento: conteos coinciden con MySQL y la cola empieza por el evento abierto más antiguo",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Importación de estaciones por CSV: altas, recarga idempotente y rechazo sin cambios parciales",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Importación en segundo plano validada con un archivo aprobado y otro rechazado",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Mapa geográfico local y consumo USGS ejecutado",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Sismo, daño, estación vinculada y seguimiento persisten tras reiniciar únicamente web",
+      "resultado": "APROBADO"
+    },
+    {
+      "nombre": "Sin errores JavaScript durante el recorrido",
+      "resultado": "APROBADO"
+    }
+  ],
+  "casos": [
+    {
+      "id": "TC05",
+      "nombre": "Ingesta completa e idempotente de ubigeos",
+      "precondicion": "Administrador autenticado; MySQL disponible y archivo original íntegro.",
+      "pasos": [
+        "Cargar el archivo CP1252 original.",
+        "Consultar códigos, notas y unidades territoriales en MySQL.",
+        "Reimportar el mismo archivo.",
+        "Enviar un código duplicado y un archivo con una fila nueva seguida de otra inválida."
+      ],
+      "esperado": "1891 distritos, 16 notas y 4 filas vacías identificadas; recarga sin duplicación y error sin altas parciales.",
+      "obtenido": "Los 1891 códigos están presentes; 25 departamentos y 196 provincias; recarga 0/1891; errores no cambian el conteo ni crean 990101.",
+      "evidencias": [
+        "03-ingesta.png",
+        "pruebas-web-ei.json"
+      ]
+    },
+    {
+      "id": "TC01",
+      "nombre": "Registrar, consultar, editar y filtrar un sismo",
+      "precondicion": "Maestros importados y sesión de administrador.",
+      "pasos": [
+        "Registrar SIS-QA-535200882 con Lima, alerta Preventiva y coordenadas.",
+        "Editar referencia y cambiar a En verificación.",
+        "Buscar el código con estado coincidente y con otro estado.",
+        "Intentar repetir el código."
+      ],
+      "esperado": "El sismo se guarda con ID estable, los cambios persisten y los filtros/unicidad se aplican.",
+      "obtenido": "Sismo ID 763 persistido; referencia y estado corregidos; filtros combinados y duplicidad rechazados.",
+      "evidencias": [
+        "05-sismo.png"
+      ]
+    },
+    {
+      "id": "TC02",
+      "nombre": "Validar y registrar un daño asociado",
+      "precondicion": "Sismo SIS-QA-535200882 activo y tipo Vivienda activo.",
+      "pasos": [
+        "Enviar cantidad cero omitiendo solo la validación del navegador.",
+        "Comprobar que MySQL no registra la entrada.",
+        "Corregir a tres y guardar.",
+        "Consultar el detalle e intentar dar de baja el sismo con daño."
+      ],
+      "esperado": "El servidor rechaza cero, guarda tres asociado al evento y conserva disponible el sismo con daños.",
+      "obtenido": "Cero rechazado sin inserción; un daño de tres viviendas asociado al ID 763; baja bloqueada.",
+      "evidencias": [
+        "06-dano.png"
+      ]
+    },
+    {
+      "id": "TC04",
+      "nombre": "Autenticación, autorización y CSRF reales",
+      "precondicion": "Cuentas de demostración ADMIN, OPERADOR y LECTOR disponibles.",
+      "pasos": [
+        "Abrir Panel sin cookies.",
+        "Abrir Importaciones como ADMIN.",
+        "Solicitar GET /importaciones como OPERADOR.",
+        "Comprobar consulta de LECTOR e intento de escritura con token válido.",
+        "Enviar POST sin CSRF y revisar hashes/administrador en MySQL.",
+        "Crear una cuenta de ensayo e iniciar sesión; desactivarla desde ADMIN y volver a solicitar Panel con la sesión anterior."
+      ],
+      "esperado": "ADMIN 200; visitante 302 a login; rol sin privilegio 403; escritura/CSRF protegidos y claves en hash.",
+      "obtenido": "Se observaron 200/302/403 correspondientes; LECTOR no escribió; CSRF bloqueado y un solo ADMIN con hashes BCrypt. La cuenta de ensayo pierde su sesión abierta (302 a login) y no puede iniciar una sesión nueva.",
+      "evidencias": [
+        "01-login.png",
+        "07-denegado.png",
+        "08-usuarios.png",
+        "09-bitacora.png"
+      ]
+    },
+    {
+      "id": "TC06",
+      "nombre": "Paginar y ordenar ubigeos conservando filtros",
+      "precondicion": "1891 distritos importados y usuario autenticado.",
+      "pasos": [
+        "Abrir 10 registros ordenados por código.",
+        "Pulsar un enlace real a la página siguiente.",
+        "Cambiar a 25 y orden descendente.",
+        "Filtrar Lima y avanzar conservando el filtro."
+      ],
+      "esperado": "Las páginas no repiten filas; tamaño, orden y filtros corresponden a las consultas de MySQL.",
+      "obtenido": "Páginas de 10 diferentes, 25 descendentes iguales a SQL y navegación filtrada a códigos 15.",
+      "evidencias": [
+        "04-ubigeos.png",
+        "10-paginacion.png"
+      ]
+    },
+    {
+      "id": "TC07",
+      "nombre": "Dashboard operativo con datos reales de la aplicación",
+      "precondicion": "Doce eventos sintéticos nuevos de tres departamentos y cuatro estados.",
+      "pasos": [
+        "Importar doce eventos fechados del 10 al 20/11/2026.",
+        "Consultar los seis KPI, explicaciones y tres gráficos.",
+        "Comparar indicadores y estados con SQL.",
+        "Aplicar Lima y comprobar cambio.",
+        "Enviar un rango de fechas inverso."
+      ],
+      "esperado": "Indicadores del mismo conjunto coincidentes con SQL; filtros efectivos, cuatro estados coherentes y rango inválido informado.",
+      "obtenido": "Total 62, verificados 24, pendientes atrasados 13, magnitud máxima 4.1; Lima reduce a 18 eventos. Seis KPI, tres gráficos Chart.js y rango inverso comprobados.",
+      "evidencias": [
+        "02-panel.png",
+        "pruebas-web-ei.json"
+      ]
+    },
+    {
+      "id": "TC12",
+      "nombre": "Reportes gráficos en funcionamiento",
+      "precondicion": "Eventos del 10 al 20/11/2026 en varios departamentos; cuentas ADMIN y LECTOR.",
+      "pasos": [
+        "Abrir Reportes gráficos con el rango.",
+        "Comparar total y estados con SQL.",
+        "Filtrar Lima.",
+        "Descargar un gráfico en PNG y los datos en CSV.",
+        "Abrir como lector."
+      ],
+      "esperado": "Once gráficos dibujados con datos de MySQL; el filtro recalcula; exportaciones disponibles para los tres perfiles.",
+      "obtenido": "Total 62 y Lima 18 coinciden con SQL; 11 reportes, cada uno con datos dibujado por Chart.js; PNG sismo-estados.png y CSV con BOM.",
+      "evidencias": [
+        "15-reportes.png"
+      ]
+    },
+    {
+      "id": "TC08",
+      "nombre": "Estación vinculada al evento",
+      "precondicion": "Catálogo de ubigeos importado y cuenta ADMIN.",
+      "pasos": [
+        "Crear una estación en Lima.",
+        "Editar su nombre.",
+        "Asociarla al alta de un sismo.",
+        "Desactivar y reactivar la estación."
+      ],
+      "esperado": "La estación conserva el mismo ID y queda relacionada al sismo durante los cambios de estado.",
+      "obtenido": "La estación se actualizó y el sismo conservó la relación en MySQL al desactivarla y reactivarla.",
+      "evidencias": [
+        "11-estacion.png"
+      ]
+    },
+    {
+      "id": "TC09",
+      "nombre": "Seguimiento de un sismo con trazabilidad",
+      "precondicion": "Evento activo con estación, cuentas de operación y lectura.",
+      "pasos": [
+        "Entrar como operador.",
+        "Añadir una nota y cambiar el estado a Verificado.",
+        "Consultar historial.",
+        "Intentar escribir como lector."
+      ],
+      "esperado": "El estado actualizado y la nota quedan guardados. El lector consulta y obtiene 403 al escribir.",
+      "obtenido": "MySQL y el detalle muestran el cambio. El POST de lector con token CSRF obtuvo 403.",
+      "evidencias": [
+        "12-seguimiento.png"
+      ]
+    },
+    {
+      "id": "TC13",
+      "nombre": "Bandeja de seguimiento de eventos",
+      "precondicion": "Eventos pendientes y en verificación; cuenta OPERADOR.",
+      "pasos": [
+        "Entrar como operador.",
+        "Abrir Seguimiento.",
+        "Comparar tarjetas con SQL.",
+        "Revisar el primer evento de la cola."
+      ],
+      "esperado": "Solo aparecen eventos abiertos, del más antiguo al más reciente, con acceso al registro de seguimiento.",
+      "obtenido": "84 pendientes y 74 en verificación coinciden con MySQL; primer evento SIS-HIS-2025-0009.",
+      "evidencias": [
+        "16-bandeja-seguimiento.png"
+      ]
+    },
+    {
+      "id": "TC14",
+      "nombre": "Importar estaciones de monitoreo por CSV",
+      "precondicion": "Ubigeos cargados y cuenta ADMIN.",
+      "pasos": [
+        "Importar dos estaciones (una inactiva).",
+        "Reimportar el mismo archivo.",
+        "Importar una fila con ubigeo inexistente."
+      ],
+      "esperado": "Dos altas, recarga sin duplicados y archivo inválido rechazado completo.",
+      "obtenido": "Conteo 23 → 25; estado INACTIVO conservado; error informado sin altas.",
+      "evidencias": [
+        "pruebas-web-ei.json"
+      ]
+    },
+    {
+      "id": "TC10",
+      "nombre": "Carga en un hilo dedicado",
+      "precondicion": "ADMIN y archivo de 1.891 distritos disponible.",
+      "pasos": [
+        "Enviar CSV al trabajador.",
+        "Seguir la barra de avance (fila X de Y) hasta que termine.",
+        "Enviar archivo con cabecera inválida.",
+        "Comprobar el conteo territorial."
+      ],
+      "esperado": "Trabajo completado en el hilo sismos-csv con avance 100 % y estado rechazado en segundo envío, sin cambios parciales.",
+      "obtenido": "COMPLETADO en sismos-csv-1 (1911 filas, 100 %) y RECHAZADO comprobados. El catálogo conserva 1891 distritos.",
+      "evidencias": [
+        "13-hilos.png"
+      ]
+    },
+    {
+      "id": "TC11",
+      "nombre": "Mapa y catálogo externo USGS",
+      "precondicion": "Sismo local con coordenadas válidas y servicio de Internet disponible.",
+      "pasos": [
+        "Abrir el mapa autenticado.",
+        "Comprobar que la cartografía se renderiza.",
+        "Consultar USGS mediante el endpoint de SISMO.",
+        "Inspeccionar respuesta, fuente y fecha."
+      ],
+      "esperado": "Mapa funcional y eventos de referencia diferenciados del catálogo interno.",
+      "obtenido": "Mapa renderizado con 22 estaciones y 20 eventos USGS devueltos por la API.",
+      "evidencias": [
+        "14-mapa.png"
+      ]
+    },
+    {
+      "id": "TC03",
+      "nombre": "Baja, restauración y persistencia",
+      "precondicion": "Sismo sin daños para baja y otro con daño para consulta persistente.",
+      "pasos": [
+        "Confirmar baja lógica del registro de prueba.",
+        "Comprobar archivo y código reservado.",
+        "Confirmar restauración.",
+        "Reiniciar únicamente web, volver a iniciar sesión y consultar el sismo con su daño."
+      ],
+      "esperado": "Baja conserva datos, restauración vuelve al listado y reiniciar no elimina el evento ni su daño.",
+      "obtenido": "Baja y restauración verificadas en MySQL; antes y después del reinicio se conservan ID 763 y un daño consultable.",
+      "evidencias": [
+        "05-sismo.png",
+        "06-dano.png",
+        "pruebas-web-ei.json"
+      ]
+    }
+  ],
+  "controles": {
+    "datosSinteticos": true,
+    "borradoDeDatos": false,
+    "ubigeos": {
+      "sha256": "96c90eab3a76272bdf1d6e2303b6d012d3161b644682f072393102ef72d3b908",
+      "codificacion": "Windows-1252 (ISO-8859-1)",
+      "distritosArchivo": 1891,
+      "presentesEnMySQL": 1891,
+      "departamentos": 25,
+      "provincias": 196,
+      "notasLegales": 16,
+      "filasVaciasArchivo": 4,
+      "coberturaPorcentaje": 100,
+      "camposYNotasContrastados": 1891,
+      "recargaNuevos": 0,
+      "recargaExistentes": 1891,
+      "rollbackComprobado": true
+    },
+    "bajaRestauracion": {
+      "codigo": "SIS-QA-535200882-BAJA",
+      "id": 764,
+      "conservado": true,
+      "restaurado": true
+    },
+    "seguridad": {
+      "administrador": 200,
+      "sinAutenticar": 302,
+      "operadorDenegadoPorRol": 403,
+      "lectorSoloConsulta": true,
+      "csrfSinToken": 403,
+      "administradores": 1,
+      "clavesEnHash": true,
+      "cuentaDesactivada": {
+        "usuario": "qa535200882",
+        "sesionAbiertaRevocada": true,
+        "respuestaSesionAnterior": 302,
+        "nuevoLoginBloqueado": true
+      }
+    },
+    "paginacion": {
+      "primeraPagina": [
+        "010101",
+        "010102",
+        "010103",
+        "010104",
+        "010105",
+        "010106",
+        "010107",
+        "010108",
+        "010109",
+        "010110"
+      ],
+      "segundaPagina": [
+        "010111",
+        "010112",
+        "010113",
+        "010114",
+        "010115",
+        "010116",
+        "010117",
+        "010118",
+        "010119",
+        "010120"
+      ],
+      "tamano25": 25,
+      "filtroConservado": "15"
+    },
+    "dashboard": {
+      "todos": {
+        "total": 62,
+        "verificados": 24,
+        "atrasados": 13,
+        "magnitudMaxima": 4.1,
+        "estados": {
+          "VERIFICADO": "24",
+          "DESCARTADO": "13",
+          "PENDIENTE": "13",
+          "EN_VERIFICACION": "12"
+        },
+        "departamento": "todos"
+      },
+      "lima": {
+        "total": 18,
+        "verificados": 6,
+        "atrasados": 4,
+        "magnitudMaxima": 3.9,
+        "estados": {
+          "VERIFICADO": "6",
+          "PENDIENTE": "4",
+          "DESCARTADO": "4",
+          "EN_VERIFICACION": "4"
+        },
+        "departamento": "15"
+      },
+      "graficos": 3,
+      "indicadoresMinimos": 6,
+      "rangoInversoControlado": true
+    },
+    "reportes": {
+      "total": 62,
+      "lima": 18,
+      "graficos": 11,
+      "csv": true,
+      "png": "sismo-estados.png"
+    },
+    "hilos": {
+      "completado": "COMPLETADO",
+      "errorControlado": "RECHAZADO",
+      "distritos": 1891,
+      "filasInformadas": 1911,
+      "porcentajeFinal": 100,
+      "hilo": "sismos-csv-1",
+      "segundos": 0
+    },
+    "mapa": {
+      "estacionesActivas": 22
+    },
+    "api": {
+      "estado": "ACTUAL",
+      "consultadoEn": "2026-12-17T19:21:30.760653015Z",
+      "eventos": 20,
+      "fuente": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventtype=earthquake&minlatitude=-20&maxlatitude=1&minlongitude=-84&maxlongitude=-67&minmagnitude=3.5&limit=100&orderby=time"
+    },
+    "persistenciaTrasReinicio": {
+      "servicio": "web",
+      "antes": [
+        "763",
+        "SIS-QA-535200882",
+        "1",
+        "1"
+      ],
+      "despues": [
+        "763",
+        "SIS-QA-535200882",
+        "1",
+        "1"
+      ],
+      "mismoId": true,
+      "danoConsultable": true
+    }
+  }
+}

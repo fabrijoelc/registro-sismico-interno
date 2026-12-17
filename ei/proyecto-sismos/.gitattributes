@@ -1,0 +1,12 @@
+* text=auto
+*.java text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.csv text eol=lf
+datos/UBIGEOS_2022_1891_distritos.csv -text
+*.sql text eol=lf
+*.sh text eol=lf
+*.jar binary
+*.zip binary
+*.pdf binary
+*.png binary

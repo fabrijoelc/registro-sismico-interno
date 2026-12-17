@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Estaciones de monitoreo')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('estaciones')}"></header>
+<main class="contenedor principal" id="contenido">
+  <div class="encabezado-pagina">
+    <div><h1>Estaciones de monitoreo</h1><p class="subtitulo">Consulta el estado y la ubicación de las estaciones vinculadas a los reportes.</p></div>
+    <a class="boton primario" sec:authorize="hasRole('ADMIN')" th:href="@{/estaciones/nuevo}">Nueva estación</a>
+  </div>
+  <th:block th:replace="~{fragments/layout :: mensajes}"></th:block>
+  <section class="tarjeta" aria-label="Catálogo de estaciones">
+    <form class="filtros" th:action="@{/estaciones}" method="get">
+      <div class="campo-busqueda">
+        <label for="q">Código o nombre</label>
+        <input id="q" name="q" th:value="${q}" maxlength="100" type="search">
+      </div>
+      <input type="hidden" name="size" th:value="${pag.tamano}">
+      <input type="hidden" name="orden" th:value="${pag.orden}">
+      <input type="hidden" name="dir" th:value="${pag.dir}">
+      <button class="boton primario" type="submit">Buscar</button>
+      <a class="enlace-limpiar" th:if="${!q.isEmpty()}" th:href="@{/estaciones}">Limpiar</a>
+    </form>
+    <div class="tabla-scroll">
+      <table>
+        <thead><tr>
+          <th scope="col" th:aria-sort="${pag.ariaSort('codigo')}"><a class="ordenable" th:href="${pag.urlOrden('codigo')}">Código <span aria-hidden="true" th:text="${pag.flecha('codigo')}"></span></a></th>
+          <th scope="col" th:aria-sort="${pag.ariaSort('nombre')}"><a class="ordenable" th:href="${pag.urlOrden('nombre')}">Nombre <span aria-hidden="true" th:text="${pag.flecha('nombre')}"></span></a></th>
+          <th scope="col">Ubicación</th>
+          <th scope="col" th:aria-sort="${pag.ariaSort('estado')}"><a class="ordenable" th:href="${pag.urlOrden('estado')}">Estado <span aria-hidden="true" th:text="${pag.flecha('estado')}"></span></a></th>
+        </tr></thead>
+        <tbody>
+          <tr th:each="estacion : ${estaciones}">
+            <td><a class="codigo" th:href="@{/estaciones/{id}(id=${estacion.id})}" th:text="${estacion.codigo}"></a></td>
+            <td><strong th:text="${estacion.nombre}"></strong></td>
+            <td th:text="${estacion.ubigeo.ubicacion}"></td>
+            <td><span class="estado" th:classappend="${estacion.activo ? '' : 'inactivo'}" th:text="${estacion.estado}"></span></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(estaciones)}">
+            <td colspan="4"><div class="vacio"><strong th:text="${q.isEmpty() ? 'Aún no hay estaciones registradas' : 'No se encontraron estaciones'}"></strong></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <th:block th:replace="~{fragments/layout :: paginacion(${pag})}"></th:block>
+  </section>
+</main>
+</body>
+</html>

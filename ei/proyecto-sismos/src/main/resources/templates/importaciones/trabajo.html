@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Estado de importación')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('importar')}"></header>
+<main class="contenedor principal" id="contenido"
+      th:attr="data-estado-trabajo=${trabajo.estado.name()},data-consulta-trabajo=${trabajo.enCurso()} ? @{/importaciones/trabajos/{id}/estado(id=${trabajo.id})} : null">
+  <div class="encabezado-pagina">
+    <div>
+      <nav class="migas" aria-label="Ruta de navegación"><a th:href="@{/importaciones}">Importar datos</a></nav>
+      <h1>Importación en segundo plano</h1>
+      <p class="subtitulo" th:text="${trabajo.tipo.etiqueta + ' · ' + trabajo.archivo}"></p>
+    </div>
+    <a class="boton secundario" th:href="@{/importaciones}">Volver a importaciones</a>
+  </div>
+
+  <section class="tarjeta import-form" aria-labelledby="estado-carga">
+    <h2 id="estado-carga" role="status" th:text="${trabajo.estado.etiqueta}"></h2>
+    <div class="progreso-carga" th:attr="data-estado=${trabajo.estado.name()}">
+      <div class="progreso-cabecera">
+        <span id="progreso-texto" th:text="${trabajo.totalFilas > 0 ? 'Fila ' + trabajo.procesadas + ' de ' + trabajo.totalFilas : (trabajo.enCurso() ? 'Preparando el archivo…' : 'Carga finalizada')}">Preparando el archivo…</span>
+        <strong id="progreso-porcentaje" th:text="${trabajo.porcentaje + ' %'}">0 %</strong>
+      </div>
+      <progress id="progreso-barra" max="100" th:value="${trabajo.porcentaje}" aria-labelledby="estado-carga progreso-texto"></progress>
+      <p class="ayuda" id="progreso-tiempo" th:text="${'Tiempo de procesamiento: ' + trabajo.segundos + ' s'}"></p>
+    </div>
+    <p th:if="${trabajo.enCurso()}" class="subtitulo">Puedes seguir usando SISMO. El estado se actualiza mientras esta página esté abierta.</p>
+    <p th:if="${trabajo.estado.name() == 'COMPLETADO'}" class="subtitulo">El resultado se guardó en el historial de importaciones.</p>
+    <p th:if="${trabajo.estado.name() == 'RECHAZADO'}" class="subtitulo">No se guardaron filas de este archivo.</p>
+    <dl class="detalle-grid" style="margin-top:22px">
+      <div><dt>Solicitada por</dt><dd th:text="${trabajo.propietario}"></dd></div>
+      <div><dt>Hora de solicitud</dt><dd th:text="${#temporals.format(trabajo.solicitado, 'HH:mm:ss')}"></dd></div>
+      <div><dt>Hilo de trabajo</dt><dd id="progreso-hilo" th:text="${trabajo.hilo != null ? trabajo.hilo : 'En cola'}"></dd></div>
+      <div><dt>Ejecución</dt><dd>Ejecutor de un hilo (cola de 4 cargas)</dd></div>
+    </dl>
+    <div th:if="${trabajo.enCurso()}" class="botonera">
+      <a class="boton secundario" th:href="@{/importaciones/trabajos/{id}(id=${trabajo.id})}">Actualizar estado</a>
+    </div>
+    <p id="consulta-aviso" class="ayuda" hidden>No se pudo actualizar el estado. Usa «Actualizar estado» para intentarlo de nuevo.</p>
+  </section>
+
+  <section class="tarjeta resultado" th:if="${trabajo.resultado != null}" th:with="resultado=${trabajo.resultado}" aria-labelledby="resultado-trabajo">
+    <h2 id="resultado-trabajo">Resultado de la carga</h2>
+    <dl class="resultados-conteo">
+      <div><dt>Filas de datos</dt><dd th:text="${resultado.total}"></dd></div>
+      <div><dt>Nuevos</dt><dd th:text="${resultado.importados}"></dd></div>
+      <div><dt>Ya existentes</dt><dd th:text="${resultado.omitidos}"></dd></div>
+    </dl>
+    <p class="ayuda" th:text="${'Cobertura de la carga ' + resultado.cobertura + '% · ' + resultado.codificacion}"></p>
+    <details class="carga-detalles">
+      <summary>Detalles del archivo</summary>
+      <dl>
+        <dt>SHA-256</dt><dd class="hash" th:text="${resultado.sha256}"></dd>
+        <dt>Notas al pie</dt><dd th:text="${resultado.notas}"></dd>
+        <dt>Filas en blanco</dt><dd th:text="${resultado.blancos}"></dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="tarjeta import-form" th:if="${!#lists.isEmpty(trabajo.observaciones)}" aria-labelledby="observaciones-carga">
+    <h2 id="observaciones-carga">Observaciones</h2>
+    <ul class="error-lista"><li th:each="detalle : ${trabajo.observaciones}" th:text="${detalle}"></li></ul>
+  </section>
+  <script th:src="@{/js/importacion-trabajo.js}" defer></script>
+</main>
+</body>
+</html>

@@ -10,6 +10,7 @@ Grupo 8 · NRC 3703 · Desarrollo de Aplicaciones Empresariales Avanzado · 2026
 | `EI_Proyecto_Sismos_NRC_3703.zip` | Código, `bin/sismos-ei.jar`, esquema SQL, CSV del curso y de demostración, documentación, scripts de prueba y evidencias. Sin `.env` ni claves personales. |
 | `SHA256SUMS_EI.txt` | Huellas SHA-256 del PDF y del ZIP. |
 | `GUIA_EXPOSICION_EI.md` | Cuadro de exposición, preparación y parlamentos por integrante. |
+| `guiones-ei/` | Cuadro y coordinación de la grabación por partes y un guion PDF por integrante. |
 
 ## Comprobado
 
@@ -24,8 +25,9 @@ Grupo 8 · NRC 3703 · Desarrollo de Aplicaciones Empresariales Avanzado · 2026
 ## Pendiente del grupo
 
 - [ ] Confirmar nombres, correos, porcentajes y el periodo (la guía EI dice 2026-02; la PA4 usó 2026-20).
-- [ ] Ensayar con cronómetro siguiendo `GUIA_EXPOSICION_EI.md` (14:00, máximo 15:00).
-- [ ] Grabar el video con los cuatro integrantes, en el orden de la guía.
+- [ ] Enviar a cada integrante su guion de `guiones-ei/` (y el informe o el ZIP según el cuadro de coordinación).
+- [ ] Cada uno ensaya con cronómetro y graba su parte por separado (Sebastián → Adriano → Fabrizio → Luis); total 14:15, máximo 15:00.
+- [ ] Unir los cuatro videos en orden y revisar la duración final.
 - [ ] Revisar audio, legibilidad y duración; subir PDF, ZIP y video.
 
 Los datos de `datos/demo/` son sintéticos. Las cuentas `admin`, `operador` y `lector` son solo para el entorno local.

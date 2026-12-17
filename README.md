@@ -25,19 +25,20 @@ Abrir **http://localhost:18086/sismos-ei/login**. El [README de la aplicación](
 
 La EI integra usuarios (3 roles), sismos, 1.891 distritos, estaciones, afectaciones, seguimiento con bandeja, búsqueda y paginación, panel, mapa con USGS y **11 reportes gráficos** (responde a la observación de la PA4). La importación masiva corre en un **hilo dedicado con barra de progreso**. Verificación: **73 pruebas automatizadas y 14 casos en navegador real**, aprobados. 62 historias (45 terminadas) y 12 casos de uso operativos.
 
+Cada integrante graba su parte **por separado** y habla una sola vez, en el orden **Sebastián → Adriano → Fabrizio → Luis**; luego se unen los cuatro videos.
+
 | Tiempo | Integrante | Sección | Qué muestra |
 | --- | --- | --- | --- |
-| 0:00 – 1:15 | Sebastián | Introducción | PDF: carátula, integrantes, objetivo y evolución PA1 → EI. |
-| 1:15 – 2:30 | Sebastián | Problema | PDF: problema, backlog (45/62) y casos de uso. |
-| 2:30 – 4:30 | Adriano | Arquitectura | PDF: diagrama de capas, modelo de datos y tecnologías. |
-| 4:30 – 7:15 | Fabrizio | Demostración I | App: sismos, nuevo reporte con estación, daño, seguimiento, bandeja y estación. |
-| 7:15 – 9:30 | Luis | Demostración II | App: panel, 11 reportes gráficos (filtro, PNG, CSV, impresión) y mapa. |
-| 9:30 – 10:45 | Luis | Seguridad | App: lector, acceso denegado, nueva cuenta y desactivación. |
-| 10:45 – 12:00 | Adriano | Hilos | App: importación en segundo plano de 2.400 sismos con barra de avance. |
-| 12:00 – 13:00 | Fabrizio | Consumo de API | App: Mapa → Consultar USGS. |
-| 13:00 – 14:00 | Sebastián | Conclusiones | PDF: calidad y conclusiones. |
+| 0:00 – 1:15 | Sebastián | Introducción | PDF: carátula, objetivo y evolución PA1 → EI. |
+| 1:15 – 2:45 | Sebastián | Problema | PDF: problema, backlog (3.5) y casos de uso (3.6). |
+| 2:45 – 6:00 | Adriano | Arquitectura | PDF: diagrama de capas y modelo de datos (3.2) y código en el editor. |
+| 6:00 – 10:15 | Fabrizio | Demostración funcional | App como admin: sismos, nuevo reporte con estación, daño, seguimiento, bandeja, estación, panel, 11 reportes gráficos y mapa. |
+| 10:15 – 11:45 | Luis | Seguridad | App: lector sin opciones de administración, acceso denegado, nueva cuenta, desactivación y rechazo del ingreso. |
+| 11:45 – 13:00 | Luis | Hilos | App: importación de 2.400 sismos en segundo plano con barra de avance. |
+| 13:00 – 13:40 | Luis | Consumo de API | App: Mapa → Consultar USGS. |
+| 13:40 – 14:15 | Luis | Conclusiones | PDF: conclusiones (5). |
 
-Duración total 14:00 (máximo 15:00). Parlamentos, pasos exactos y preparación en la [guía de exposición](entregables/GUIA_EXPOSICION_EI.md).
+Duración total 14:15 (máximo 15:00). Guiones individuales en PDF, para enviar a cada integrante: [cuadro y coordinación](entregables/guiones-ei/0_Cuadro_y_coordinacion_EI.pdf) · [1. Sebastián](entregables/guiones-ei/1_Sebastian_Introduccion_y_Problema.pdf) · [2. Adriano](entregables/guiones-ei/2_Adriano_Arquitectura.pdf) · [3. Fabrizio](entregables/guiones-ei/3_Fabrizio_Demostracion_funcional.pdf) · [4. Luis](entregables/guiones-ei/4_Luis_Seguridad_Hilos_API_Conclusiones.pdf). Parlamentos y pasos también en la [guía de exposición](entregables/GUIA_EXPOSICION_EI.md).
 
 ## Versión PA4 conservada
 

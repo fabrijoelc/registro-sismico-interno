@@ -12,7 +12,7 @@ Fuente: guía `EI.pdf` (5 páginas), Desarrollo de Aplicaciones Empresariales Av
 | Al menos un proceso con hilos y su explicación (qué, por qué, beneficios) | Importación en segundo plano con barra de progreso (informe 3.8; TC10, TC14). |
 | Consumo de API que aporte valor | Catálogo USGS FDSN en el mapa (informe 3.9; TC11). |
 | Calidad: sin errores críticos, integrado, navegación consistente, buena UX | 73 pruebas JUnit + 14 casos en navegador sin errores JS (informe 3.10). |
-| Video ejecutivo ≤ 15 min: introducción, problema, arquitectura, demostración, seguridad, hilos, API, conclusiones | Guion de 14:00 en docs/GUIA_EXPOSICION.md e informe 3.11. |
+| Video ejecutivo ≤ 15 min: introducción, problema, arquitectura, demostración, seguridad, hilos, API, conclusiones | Guion de 14:15 grabado por partes (Sebastián → Adriano → Fabrizio → Luis) en docs/GUIA_EXPOSICION.md e informe 3.11. |
 
 | Criterio | Puntos |
 | --- | ---: |

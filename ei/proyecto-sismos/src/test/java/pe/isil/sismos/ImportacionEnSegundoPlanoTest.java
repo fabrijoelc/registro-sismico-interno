@@ -39,7 +39,9 @@ class ImportacionEnSegundoPlanoTest extends SoportePruebas {
                 .andExpect(content().string(containsString("formaction=\"" + TRABAJOS + "\"")));
 
         String url = enviarCsv(CABECERA + UBIGEO_VALIDO);
+        assertThat(enviarCsv(CABECERA + UBIGEO_VALIDO)).as("un doble clic reutiliza la carga ya solicitada").isEqualTo(url);
         var trabajo = esperarResultado(url);
+        assertThat(enviarCsv(CABECERA + UBIGEO_VALIDO)).as("reenvío inmediato tras completar").isEqualTo(url);
 
         assertThat(trabajo.estado()).isEqualTo(ImportacionEnSegundoPlano.Estado.COMPLETADO);
         assertThat(trabajo.hilo()).startsWith("sismos-csv-").isNotEqualTo(Thread.currentThread().getName());

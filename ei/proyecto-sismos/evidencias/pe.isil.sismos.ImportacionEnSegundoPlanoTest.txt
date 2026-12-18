@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: pe.isil.sismos.ImportacionEnSegundoPlanoTest
 -------------------------------------------------------------------------------
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.363 s -- in pe.isil.sismos.ImportacionEnSegundoPlanoTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.332 s -- in pe.isil.sismos.ImportacionEnSegundoPlanoTest

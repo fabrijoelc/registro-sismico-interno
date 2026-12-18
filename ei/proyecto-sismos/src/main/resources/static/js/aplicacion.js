@@ -59,4 +59,24 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', event => { if (!menu.contains(event.target)) menu.open = false; });
     menu.addEventListener('keydown', event => { if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
   });
+  /* Un formulario POST se envía una sola vez: un doble clic no duplica el registro ni la importación. */
+  const botonesEnvio = form => form.querySelectorAll('button:not([type=button]):not([type=reset]), input[type=submit]');
+  document.querySelectorAll('form').forEach(form => {
+    if (form.method !== 'post') return;
+    form.addEventListener('submit', event => {
+      if (form.dataset.enviando) { event.preventDefault(); return; }
+      form.dataset.enviando = 'si';
+      form.setAttribute('aria-busy', 'true');
+      // Se deshabilita después del envío para conservar el formaction del botón pulsado.
+      setTimeout(() => botonesEnvio(form).forEach(boton => { boton.disabled = true; }), 0);
+    });
+  });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    document.querySelectorAll('form[data-enviando]').forEach(form => {
+      delete form.dataset.enviando;
+      form.removeAttribute('aria-busy');
+      botonesEnvio(form).forEach(boton => { boton.disabled = false; });
+    });
+  });
 });
